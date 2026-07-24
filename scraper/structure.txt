@@ -1,0 +1,11 @@
+ahmedabad-events-scraper/
+├── requirements.txt
+├── scraper.py
+├── sources/
+│   ├── __init__.py
+│   ├── gdg.py
+│   ├── tedx.py
+│   ├── startup.py
+│   ├── universities.py
+│   └── community.py
+└── config.py
