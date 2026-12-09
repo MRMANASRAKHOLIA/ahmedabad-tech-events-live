@@ -1,9 +1,19 @@
 const { createClient } = require("@supabase/supabase-js");
 
-const supabase = createClient(
-  "https://raceznhknxlbhbpukgyl.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJhY2V6bmhrbnhsYmhicHVrZ3lsIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDg2MTQyMCwiZXhwIjoyMTAwNDM3NDIwfQ.LSP8Q54ieV_gkoAadHyxbpelCy9PaKLKDjZlPico2Us"
-);
+// Credentials come from the environment — never hardcode them in this file.
+// Run with:  node --env-file=.env scraper/seed.js
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+  console.error(
+    "Missing SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY environment variables.\n" +
+      "Create a .env file (see .env.example) and run: node --env-file=.env scraper/seed.js"
+  );
+  process.exit(1);
+}
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 const events = [
   {
