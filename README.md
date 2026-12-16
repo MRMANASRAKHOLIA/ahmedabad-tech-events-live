@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="./docs/assets/hero.svg" alt="Ahmedabad Tech Events Live" width="100%" />
+</div>
+
+# Ahmedabad Tech Events Live
+
+Live Ahmedabad tech events — a [Next.js](https://nextjs.org) web application backed by an automated Python scraper.
 
 ## Getting Started
 
